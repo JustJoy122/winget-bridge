@@ -8,7 +8,7 @@ This repository acts as a centralized maintenance hub for multiple open-source W
 
 ## 📊 Automation Status Dashboard
 
-**Last Checked:** <!-- TIMESTAMP_START -->2026-12-02 23:14:55 (UTC)<!-- TIMESTAMP_END -->
+**Last Checked:** <!-- TIMESTAMP_START -->2026-12-02 23:52:35 (UTC)<!-- TIMESTAMP_END -->
 
 <!-- TABLE_START -->
 | Package | Version | Status | PR Link |
@@ -17,7 +17,7 @@ This repository acts as a centralized maintenance hub for multiple open-source W
 | AstralSightStudios.AstroBox | 2.2.6 | ⏳ PR Pending | [View PR](https://github.com/microsoft/winget-pkgs/pull/467853) |
 | LocalSend.LocalSend.CLI | 1.19.0 | ⚠️ Submission Failed | - |
 | LocalSend.LocalSend | 1.19.0 | ✅ Up to date | - |
-| luolangaga.tubatools | 1.9.3 | 🚀 PR Submitted | [View PR](https://github.com/microsoft/winget-pkgs/pull/495584) |
+| luolangaga.tubatools | 1.9.3 | ⏳ PR Pending | [View PR](https://github.com/microsoft/winget-pkgs/pull/495584) |
 | Nlitesoft.NTLite | 2026.11.13137 | ✅ Up to date | - |
 | Rainmeter.Rainmeter | 4.5.28.3936 | ✅ Up to date | - |
 | ScottSloan.Bili23Downloader | 2.21.0 | ⏳ PR Pending | [View PR](https://github.com/microsoft/winget-pkgs/pull/474987) |
@@ -55,6 +55,7 @@ To start tracking new software, edit the `packages.json` file in the root direct
 
 ## 📄 License
 This repository is licensed under the [MIT License](https://github.com/JustJoy122/winget-bridge/blob/main/LICENSE).
+
 
 
 

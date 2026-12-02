@@ -1,7 +1,7 @@
 {
+  "Timestamp": "2026-12-02 23:44:04",
   "PRLink": "",
+  "Status": "⚠️ PR 提交可能失败",
   "PackageId": "LocalSend.LocalSend.CLI",
-  "Timestamp": "2026-12-02 23:11:16",
-  "Version": "1.19.0",
-  "Status": "⚠️ PR 提交可能失败"
+  "Version": "1.19.0"
 }
