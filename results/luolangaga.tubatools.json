@@ -1,7 +1,7 @@
 {
+  "PRLink": "https://github.com/microsoft/winget-pkgs/pull/495584",
+  "Status": "🚀 已自动提交 PR",
   "PackageId": "luolangaga.tubatools",
-  "Status": "✅ 已是最新",
-  "PRLink": "",
-  "Timestamp": "2026-12-02 01:33:45",
-  "Version": "1.9.1"
+  "Timestamp": "2026-12-02 23:11:40",
+  "Version": "1.9.3"
 }
