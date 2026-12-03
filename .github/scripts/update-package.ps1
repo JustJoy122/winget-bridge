@@ -85,13 +85,11 @@ if ($Type -eq "github") {
     exit 1
 }
 
-# 💡 核心修复：正确拼接多级包名路径
+# 💡 最终修复：winget-pkgs 的目录结构是每个点对应一层文件夹
 $parts = $PackageId.Split('.')
-$publisher = $parts[0]
-# 把第一段之后的所有段用 . 连起来，比如 LocalSend.CLI
-$packageName = ($parts | Select-Object -Skip 1) -join '.' 
-$firstLetter = $publisher.Substring(0, 1).ToLower()
-$manifestPath = "$firstLetter/$publisher/$packageName"
+$firstLetter = $parts[0].Substring(0, 1).ToLower()
+# 直接把所有段用斜杠连起来
+$manifestPath = "$firstLetter/" + ($parts -join '/')
 
 Write-Host "Looking up winget path: $manifestPath"
 $wingetApiUrl = "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/$manifestPath"
