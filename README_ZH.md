@@ -8,7 +8,7 @@
 
 ## 📊 自动化状态面板
 
-**最后检查时间：** <!-- TIMESTAMP_START -->2026-12-05 02:34:56 (UTC)<!-- TIMESTAMP_END -->
+**最后检查时间：** <!-- TIMESTAMP_START -->2026-12-05 11:27:14 (UTC)<!-- TIMESTAMP_END -->
 
 <!-- TABLE_START -->
 | 软件包 | 版本 | 状态 | PR 链接 |
@@ -20,7 +20,7 @@
 | luolangaga.tubatools | 1.9.3 | ✅ 已是最新 | - |
 | Nlitesoft.NTLite | 2026.11.13137 | ✅ 已是最新 | - |
 | Rainmeter.Rainmeter | 4.5.28.3936 | ✅ 已是最新 | - |
-| ScottSloan.Bili23Downloader | 2.22.0 | ⏳ PR 等待审核 | [查看 PR](https://github.com/microsoft/winget-pkgs/pull/474987) |
+| ScottSloan.Bili23Downloader | 2.22.1 | ⏳ PR 等待审核 | [查看 PR](https://github.com/microsoft/winget-pkgs/pull/474987) |
 | valinet.ExplorerPatcher | 26100.9711.71.3 | ✅ 已是最新 | - |
 
 <!-- TABLE_END -->
@@ -55,6 +55,7 @@
 
 ## 📄 开源协议
 本仓库基于 [MIT License](https://github.com/JustJoy122/winget-bridge/blob/main/LICENSE) 开源。
+
 
 
 
