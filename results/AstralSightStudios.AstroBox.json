@@ -1,7 +1,7 @@
 {
-  "Version": "2.2.6",
-  "PackageId": "AstralSightStudios.AstroBox",
   "PRLink": "https://github.com/microsoft/winget-pkgs/pull/467853",
-  "Timestamp": "2026-12-06 09:08:24",
-  "Status": "⏳ PR 等待审核"
+  "Version": "2.2.6",
+  "Status": "⏳ PR 等待审核",
+  "PackageId": "AstralSightStudios.AstroBox",
+  "Timestamp": "2026-12-06 18:03:41"
 }
