@@ -1,7 +1,7 @@
 {
-  "PRLink": "https://github.com/microsoft/winget-pkgs/pull/474987",
-  "PackageId": "ScottSloan.Bili23Downloader",
-  "Version": "2.22.1",
   "Status": "⏳ PR 等待审核",
-  "Timestamp": "2026-12-07 00:29:05"
+  "Timestamp": "2026-12-07 08:49:03",
+  "Version": "2.22.1",
+  "PackageId": "ScottSloan.Bili23Downloader",
+  "PRLink": "https://github.com/microsoft/winget-pkgs/pull/474987"
 }
