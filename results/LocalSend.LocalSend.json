@@ -1,7 +1,7 @@
 {
-  "PRLink": "",
-  "Timestamp": "2026-12-12 09:04:57",
   "PackageId": "LocalSend.LocalSend",
-  "Status": "✅ 已是最新",
-  "Version": "1.19.0"
+  "Version": "1.19.1",
+  "PRLink": "https://github.com/microsoft/winget-pkgs/pull/504538",
+  "Status": "⏳ PR 等待审核",
+  "Timestamp": "2026-12-12 14:49:36"
 }
