@@ -48,6 +48,12 @@
     "repo": "rainmeter/rainmeter",
     "assetRegex": "^Rainmeter-.*\\.exe$"
   },
+  {
+    "id": "AnywhereLabs.DSHDesktop",
+    "type": "github",
+    "repo": "anywhere-labs/dsh-desktop",
+    "assetRegex": "DSH-NEXT-.*-x64-Setup\\.exe$"
+  },
     {
     "id": "ScottSloan.Bili23Downloader",
     "type": "github",
