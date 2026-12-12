@@ -1,7 +1,7 @@
 {
-  "Timestamp": "2026-12-12 14:49:44",
-  "PRLink": "https://github.com/microsoft/winget-pkgs/pull/504568",
-  "Status": "🚀 已自动提交 PR",
   "PackageId": "LocalSend.LocalSend.CLI",
-  "Version": "1.19.1"
+  "Status": "⏳ PR 等待审核",
+  "Timestamp": "2026-12-12 14:52:45",
+  "Version": "1.19.1",
+  "PRLink": "https://github.com/microsoft/winget-pkgs/pull/504568"
 }
