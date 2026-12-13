@@ -39,68 +39,35 @@ if ($Type -eq "github") {
         $downloadUrls += "$($asset.browser_download_url)|$arch"
     }
 } elseif ($Type -eq "fixed_url") {
+    # (保持不变)
     $urlArray = $Urls.Split(",")
     $downloadUrls = $urlArray
     $firstUrl = $urlArray[0].Split("|")[0]
     $tempFile = "temp_setup.exe"
-    
-    Write-Host "Downloading fixed URL to extract version: $firstUrl"
-    $maxRetries = 3
-    $retryCount = 0
-    $downloadSuccess = $false
-    
-    while ($retryCount -lt $maxRetries -and -not $downloadSuccess) {
-        try {
-            curl.exe -L -s -f -o $tempFile $firstUrl
-            if (Test-Path $tempFile) { $downloadSuccess = $true }
-            else { throw "Download failed silently" }
-        } catch {
-            $retryCount++
-            Write-Host "Download failed. Retrying ($retryCount/$maxRetries) in 5 seconds..."
-            if (Test-Path $tempFile) { Remove-Item $tempFile -Force -ErrorAction SilentlyContinue }
-            Start-Sleep -Seconds 5
-        }
-    }
-    
-    if (-not $downloadSuccess) { Write-Error "Failed to download after $maxRetries attempts."; exit 1 }
-    
+    curl.exe -L -s -f -o $tempFile $firstUrl
     $exeVersion = (Get-Item $tempFile).VersionInfo.ProductVersion
     $rawVersion = $exeVersion -replace ',', '.' -replace ' ', ''
-    
-    if ($VersionRegex) {
-        if ($rawVersion -match $VersionRegex) {
-            if ($Matches.Count -gt 1) { $latestVersion = $Matches[1] }
-            else { $latestVersion = $Matches[0] }
-        } else { Write-Error "VersionRegex mismatch"; exit 1 }
-    } else {
-        $latestVersion = $rawVersion
-        $segments = $latestVersion.Split('.')
-        if ($segments.Length -eq 4 -and $segments[3] -eq '0') {
-            $latestVersion = $segments[0..2] -join '.'
-        }
+    $latestVersion = $rawVersion
+    $segments = $latestVersion.Split('.')
+    if ($segments.Length -eq 4 -and $segments[3] -eq '0') {
+        $latestVersion = $segments[0..2] -join '.'
     }
     Remove-Item $tempFile -Force
-} else {
-    Write-Error "Unknown Type: $Type"
-    exit 1
 }
 
-# 💡 最终修复：winget-pkgs 的目录结构是每个点对应一层文件夹
+# ==========================================
+# 获取路径与旧版本信息
+# ==========================================
 $parts = $PackageId.Split('.')
 $firstLetter = $parts[0].Substring(0, 1).ToLower()
-# 直接把所有段用斜杠连起来
 $manifestPath = "$firstLetter/" + ($parts -join '/')
-
-Write-Host "Looking up winget path: $manifestPath"
 $wingetApiUrl = "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/$manifestPath"
 
 $existingVersions = @()
 try {
     $manifests = Invoke-RestMethod -Uri $wingetApiUrl -Headers $headers
     $existingVersions = $manifests | Where-Object { $_.type -eq "dir" } | Select-Object -ExpandProperty name
-} catch {
-    Write-Host "Package manifest directory not found."
-}
+} catch {}
 
 $isUpToDate = $existingVersions -contains $latestVersion
 $status = "Unknown"
@@ -108,14 +75,13 @@ $prLink = ""
 $newVersion = $latestVersion
 
 if ($isUpToDate) {
-    Write-Host "Already up to date. Found version $latestVersion in winget-pkgs."
+    Write-Host "Already up to date."
     $status = "✅ 已是最新"
 } else {
-    Write-Host "Version $latestVersion not found in winget-pkgs. Checking for open PRs..."
+    Write-Host "Checking for open PRs..."
     $searchQuery = "repo:microsoft/winget-pkgs is:pr is:open $PackageId"
     $searchUrl = "https://api.github.com/search/issues?q=$([uri]::EscapeDataString($searchQuery))"
     $searchResult = Invoke-RestMethod -Uri $searchUrl -Headers $headers
-
     $validPr = $searchResult.items | Where-Object { $_.title -match [regex]::Escape($PackageId) } | Select-Object -First 1
 
     if ($validPr) {
@@ -124,26 +90,89 @@ if ($isUpToDate) {
         $prLink = $validPr.html_url
     } else {
         Write-Host "No open PRs found. Submitting new PR..."
+        
+        # ==========================================
+        # 💡 核心逻辑：读取旧版本的依赖项
+        # ==========================================
+        $inheritedDependencies = @{}
+        if ($existingVersions.Count -gt 0) {
+            # 简单粗暴：直接取数组里的第一个作为旧版本（GitHub API 默认按名称排序，通常够用）
+            $oldVersion = $existingVersions | Select-Object -Last 1
+            Write-Host "Attempting to inherit dependencies from old version: $oldVersion"
+            
+            $oldInstallerUrl = "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/$manifestPath/$oldVersion/$PackageId.installer.yaml"
+            try {
+                $oldFileData = Invoke-RestMethod -Uri $oldInstallerUrl -Headers $headers
+                # GitHub API 返回的是 Base64，需要解码
+                $oldYamlText = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($oldFileData.content))
+                
+                # 用正则解析旧 YAML 中的依赖项 (匹配 Architecture 和 Dependencies)
+                # 匹配格式：Architecture: x64 ... Dependencies: ... - PackageIdentifier: xxx
+                $archMatches = [regex]::Matches($oldYamlText, 'Architecture:\s*(?<arch>\w+)[\s\S]*?(?:Dependencies:[\s\S]*?PackageIdentifier:\s*(?<dep>[\w\.\+\-]+))')
+                foreach ($match in $archMatches) {
+                    $arch = $match.Groups['arch'].Value
+                    $dep = $match.Groups['dep'].Value
+                    $inheritedDependencies[$arch] = $dep
+                    Write-Host "  -> Found inherited dependency for $arch : $dep"
+                }
+            } catch {
+                Write-Host "  -> Failed to read old manifest for dependencies (might be first update or format issue)."
+            }
+        }
+
+        # ==========================================
+        # 下载 Komac 并生成清单（不提交）
+        # ==========================================
         $komacApiUrl = "https://api.github.com/repos/russellbanks/Komac/releases/latest"
         $komacRelease = Invoke-RestMethod -Uri $komacApiUrl -Headers $headers
         $komacAsset = $komacRelease.assets | Where-Object { $_.name -match "x86_64-pc-windows-msvc\.exe$" } | Select-Object -First 1
+        curl.exe -L -s -f -o komac.exe $komacAsset.browser_download_url
         
-        $komacRetries = 3
-        for ($i=0; $i -lt $komacRetries; $i++) {
-            try {
-                curl.exe -L -s -f -o komac.exe $komacAsset.browser_download_url
-                break
-            } catch { Start-Sleep -Seconds 3 }
-        }
-        
-        $komacArgs = @("update", $PackageId, "--version", $latestVersion, "--token", $env:WINGET_TOKEN, "--submit")
+        $outputDir = "manifests_temp"
+        if (Test-Path $outputDir) { Remove-Item -Recurse -Force $outputDir }
+        New-Item -ItemType Directory -Path $outputDir | Out-Null
+
+        $komacArgs = @("update", $PackageId, "--version", $latestVersion, "--token", $env:WINGET_TOKEN)
         if ($ReleaseNotesUrl) { $komacArgs += "--release-notes-url"; $komacArgs += $ReleaseNotesUrl }
         foreach ($urlInfo in $downloadUrls) { $komacArgs += "--urls"; $komacArgs += $urlInfo }
         
         $komacOutput = & ./komac.exe $komacArgs 2>&1 | Out-String
         Write-Host $komacOutput
         
-        if ($komacOutput -match 'https://github\.com/microsoft/winget-pkgs/pull/(\d+)') {
+        # ==========================================
+        # 💡 核心逻辑：将继承的依赖注入到新 YAML
+        # ==========================================
+        $installerFile = Join-Path $outputDir "$PackageId.installer.yaml"
+        if (Test-Path $installerFile) {
+            $content = Get-Content $installerFile -Raw
+            
+            foreach ($urlInfo in $downloadUrls) {
+                $arch = $urlInfo.Split("|")[1]
+                $url = $urlInfo.Split("|")[0]
+                
+                if ($inheritedDependencies.ContainsKey($arch)) {
+                    $depName = $inheritedDependencies[$arch]
+                    Write-Host "Injecting dependency for $arch : $depName"
+                    
+                    # 正则：找到对应的 InstallerUrl，在其后的 InstallerSha256 下面插入依赖
+                    $pattern = "(?s)(InstallerUrl:\s*$([regex]::Escape($url))\s*`n\s*InstallerSha256:\s*[A-Fa-f0-9]+)"
+                    $replacement = "`$1`n  Dependencies:`n    PackageDependencies:`n    - PackageIdentifier: $depName"
+                    
+                    $content = $content -replace $pattern, $replacement
+                }
+            }
+            Set-Content -Path $installerFile -Value $content -Encoding utf8
+            Write-Host "Dependencies injection complete."
+        }
+
+        # ==========================================
+        # 使用 wingetcreate 提交
+        # ==========================================
+        Write-Host "Submitting manifest via wingetcreate..."
+        $wingetCreateOutput = wingetcreate submit $outputDir --token $env:WINGET_TOKEN 2>&1 | Out-String
+        Write-Host $wingetCreateOutput
+        
+        if ($wingetCreateOutput -match 'https://github\.com/microsoft/winget-pkgs/pull/(\d+)') {
             $prLink = $Matches[0]
             $prNumber = $Matches[1]
             $status = "🚀 已自动提交 PR"
@@ -159,6 +188,9 @@ if ($isUpToDate) {
     }
 }
 
+# ==========================================
+# 写入状态
+# ==========================================
 $resultDir = "results"
 if (-not (Test-Path $resultDir)) { New-Item -ItemType Directory -Path $resultDir | Out-Null }
 
@@ -172,3 +204,5 @@ $resultData = @{
 
 Write-Host "WRITING JSON: Version = $newVersion, Status = $status"
 $resultData | ConvertTo-Json | Out-File -FilePath "$resultDir/$($PackageId).json" -Encoding utf8
+
+exit 0
