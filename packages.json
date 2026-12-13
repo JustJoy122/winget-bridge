@@ -1,11 +1,5 @@
 [
     {
-    "id": "AstralSightStudios.AstroBox",
-    "type": "github",
-    "repo": "AstralSightStudios/AstroBox-NG",
-    "assetRegex": "_x64_zh-CN\\.msi$"
-  },
-    {
     "id": "luolangaga.tubatools",
     "type": "github",
     "repo": "luolangaga/tubatools",
