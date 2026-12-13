@@ -51,7 +51,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: result-${{ matrix.id }}
-          # 💡 核心修复：只上传当前包生成的这一个文件，绝不夹带旧文件
           path: results/${{ matrix.id }}.json
 
   update-readme:
@@ -67,14 +66,22 @@ jobs:
       - name: Download all results
         uses: actions/download-artifact@v8
         with:
-          # 💡 既然上传的只有单个文件，直接平铺下载到 results/ 目录即可，不需要中间临时目录
-          path: results
+          path: results_tmp
           merge-multiple: true
+          
+      - name: Flatten results directory
+        shell: bash
+        run: |
+          rm -rf results
+          mkdir -p results
+          find results_tmp -name "*.json" -exec cp {} results/ \;
+          echo "================ 准备提交的 JSON 文件 ================"
+          ls -la results/
+          echo "======================================================"
           
       - name: Update Bilingual READMEs
         shell: pwsh
         run: |
-          # 现在读取 results 下的所有 JSON，直接就能拿到最新数据
           $results = Get-ChildItem -Path "results/*.json" | ForEach-Object { Get-Content $_.FullName -Raw | ConvertFrom-Json }
           
           $tableEn = "| Package | Version | Status | PR Link |`n| --- | --- | --- | --- |`n"
