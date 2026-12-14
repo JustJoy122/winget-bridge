@@ -1,7 +1,7 @@
 {
-  "Timestamp": "2026-12-13 14:43:58",
-  "Version": "2.22.1",
   "PRLink": "",
+  "Timestamp": "2026-12-14 05:24:52",
   "Status": "✅ 已是最新",
-  "PackageId": "ScottSloan.Bili23Downloader"
+  "PackageId": "ScottSloan.Bili23Downloader",
+  "Version": "2.22.1"
 }
