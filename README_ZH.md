@@ -8,17 +8,16 @@
 
 ## 📊 自动化状态面板
 
-**最后检查时间：** <!-- TIMESTAMP_START -->2026-12-15 01:40:30 (UTC)<!-- TIMESTAMP_END -->
+**最后检查时间：** <!-- TIMESTAMP_START -->2026-12-15 16:57:14 (UTC)<!-- TIMESTAMP_END -->
 
 <!-- TABLE_START -->
 | 软件包 | 版本 | 状态 | PR 链接 |
 | --- | --- | --- | --- |
 | AnywhereLabs.AgentsAnywhere | 2.2.0 | ⏳ PR 等待审核 | [查看 PR](https://github.com/microsoft/winget-pkgs/pull/504628) |
-| AnywhereLabs.DSHDesktop | 2.0.28-next | ⏳ PR 等待审核 | [查看 PR](https://github.com/microsoft/winget-pkgs/pull/506687) |
+| AnywhereLabs.DSHDesktop | 2.0.28-next | ✅ 已是最新 | - |
 | LocalSend.LocalSend.CLI | 1.19.1 | ⏳ PR 等待审核 | [查看 PR](https://github.com/microsoft/winget-pkgs/pull/504568) |
 | LocalSend.LocalSend | 1.19.1 | ✅ 已是最新 | - |
 | luolangaga.tubatools | 1.9.3 | ✅ 已是最新 | - |
-| Nlitesoft.NTLite | 2026.11.13137 | ✅ 已是最新 | - |
 | Rainmeter.Rainmeter | 4.5.28.3936 | ✅ 已是最新 | - |
 | ScottSloan.Bili23Downloader | 2.22.1 | ✅ 已是最新 | - |
 | valinet.ExplorerPatcher | 26100.9711.71.3 | ✅ 已是最新 | - |
@@ -55,6 +54,7 @@
 
 ## 📄 开源协议
 本仓库基于 [MIT License](https://github.com/JustJoy122/winget-bridge/blob/main/LICENSE) 开源。
+
 
 
 
