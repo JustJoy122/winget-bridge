@@ -1,7 +1,7 @@
 {
-  "Version": "1.19.1",
-  "Timestamp": "2026-12-15 01:01:23",
   "Status": "✅ 已是最新",
+  "Timestamp": "2026-12-15 01:22:30",
+  "PackageId": "LocalSend.LocalSend",
   "PRLink": "",
-  "PackageId": "LocalSend.LocalSend"
+  "Version": "1.19.1"
 }
