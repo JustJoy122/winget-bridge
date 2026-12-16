@@ -8,12 +8,11 @@ This repository acts as a centralized maintenance hub for multiple open-source W
 
 ## 📊 Automation Status Dashboard
 
-**Last Checked:** <!-- TIMESTAMP_START -->2026-12-16 01:59:07 (UTC)<!-- TIMESTAMP_END -->
+**Last Checked:** <!-- TIMESTAMP_START -->2026-12-16 07:51:17 (UTC)<!-- TIMESTAMP_END -->
 
 <!-- TABLE_START -->
 | Package | Version | Status | PR Link |
 | --- | --- | --- | --- |
-| AnywhereLabs.AgentsAnywhere | 2.2.0 | ⏳ PR Pending | [View PR](https://github.com/microsoft/winget-pkgs/pull/504628) |
 | AnywhereLabs.DSHDesktop | 2.0.28-next | ✅ Up to date | - |
 | LocalSend.LocalSend.CLI | 1.19.1 | ⏳ PR Pending | [View PR](https://github.com/microsoft/winget-pkgs/pull/504568) |
 | LocalSend.LocalSend | 1.19.1 | ✅ Up to date | - |
@@ -55,6 +54,7 @@ To start tracking new software, edit the `packages.json` file in the root direct
 
 ## 📄 License
 This repository is licensed under the [MIT License](https://github.com/JustJoy122/winget-bridge/blob/main/LICENSE).
+
 
 
 
