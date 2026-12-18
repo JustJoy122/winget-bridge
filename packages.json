@@ -9,7 +9,7 @@
     "id": "AnywhereLabs.AgentsAnywhere",
     "type": "github",
     "repo": "anywhere-labs/Agents-Anywhere",
-    "assetRegex": "Agents\\.Anywhere\\.Setup\\..*\\.exe$"
+    "assetRegex": "^AgentsAnywhere-.*-win-(x64|arm64)\\.exe$"
   },
     {
     "id": "Nlitesoft.NTLite",
