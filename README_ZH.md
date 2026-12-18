@@ -8,11 +8,12 @@
 
 ## 📊 自动化状态面板
 
-**最后检查时间：** <!-- TIMESTAMP_START -->2026-12-18 01:54:58 (UTC)<!-- TIMESTAMP_END -->
+**最后检查时间：** <!-- TIMESTAMP_START -->2026-12-18 06:33:51 (UTC)<!-- TIMESTAMP_END -->
 
 <!-- TABLE_START -->
 | 软件包 | 版本 | 状态 | PR 链接 |
 | --- | --- | --- | --- |
+| AnywhereLabs.AgentsAnywhere | 3.0.0-beta.9 | ⏳ PR 等待审核 | [查看 PR](https://github.com/microsoft/winget-pkgs/pull/504628) |
 | AnywhereLabs.DSHDesktop | 2.0.29-next | ✅ 已是最新 | - |
 | LocalSend.LocalSend.CLI | 1.19.1 | ✅ 已是最新 | - |
 | LocalSend.LocalSend | 1.19.1 | ✅ 已是最新 | - |
@@ -54,6 +55,7 @@
 
 ## 📄 开源协议
 本仓库基于 [MIT License](https://github.com/JustJoy122/winget-bridge/blob/main/LICENSE) 开源。
+
 
 
 
