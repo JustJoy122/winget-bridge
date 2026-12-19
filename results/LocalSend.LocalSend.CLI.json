@@ -1,7 +1,7 @@
 {
-  "Timestamp": "2026-12-19 01:57:14",
-  "PRLink": "",
-  "Status": "✅ 已是最新",
   "PackageId": "LocalSend.LocalSend.CLI",
-  "Version": "1.19.1"
+  "Version": "1.19.1",
+  "Status": "✅ 已是最新",
+  "PRLink": "",
+  "Timestamp": "2026-12-19 07:28:57"
 }

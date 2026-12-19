@@ -8,7 +8,7 @@
 
 ## 📊 自动化状态面板
 
-**最后检查时间：** <!-- TIMESTAMP_START -->2026-12-19 02:40:55 (UTC)<!-- TIMESTAMP_END -->
+**最后检查时间：** <!-- TIMESTAMP_START -->2026-12-19 07:29:21 (UTC)<!-- TIMESTAMP_END -->
 
 <!-- TABLE_START -->
 | 软件包 | 版本 | 状态 | PR 链接 |
@@ -17,7 +17,7 @@
 | AnywhereLabs.DSHDesktop | 2.0.29-next | ✅ 已是最新 | - |
 | LocalSend.LocalSend.CLI | 1.19.1 | ✅ 已是最新 | - |
 | LocalSend.LocalSend | 1.19.1 | ✅ 已是最新 | - |
-| luolangaga.tubatools | 2.0.0 | 🚀 已自动提交 PR | [查看 PR](https://github.com/microsoft/winget-pkgs/pull/511157) |
+| luolangaga.tubatools | 2.0.0 | ✅ 已是最新 | - |
 | Nlitesoft.NTLite | 2026.11.13137 | ✅ 已是最新 | - |
 | Rainmeter.Rainmeter | 5.0.0.5385 | ✅ 已是最新 | - |
 | ScottSloan.Bili23Downloader | 2.22.1 | ✅ 已是最新 | - |
@@ -55,6 +55,7 @@
 
 ## 📄 开源协议
 本仓库基于 [MIT License](https://github.com/JustJoy122/winget-bridge/blob/main/LICENSE) 开源。
+
 
 
 
