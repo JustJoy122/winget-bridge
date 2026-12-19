@@ -2,7 +2,7 @@ name: Auto Update Winget Packages
 
 on:
   schedule:
-    - cron: '0,30 * * * *' 
+    - cron: '0,30 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -22,8 +22,29 @@ jobs:
           JSON=$(cat packages.json | jq -c .)
           echo "matrix={\"include\":$JSON}" >> $GITHUB_OUTPUT
 
+  sync-fork:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync Fork with Upstream
+        env:
+          GH_TOKEN: ${{ secrets.WINGET_TOKEN }}
+        run: |
+          echo "Syncing fork with microsoft/winget-pkgs master..."
+          max_retries=3
+          for i in $(seq 1 $max_retries); do
+            if gh api -X POST "repos/${{ github.repository_owner }}/winget-pkgs/merge-upstream" -f branch=master; then
+              echo "Fork synced successfully."
+              exit 0
+            fi
+            echo "Sync attempt $i failed. Retrying in 10 seconds..."
+            sleep 10
+          done
+          echo "::warning::Fork sync failed after $max_retries attempts. Submission may fail due to outdated fork."
+          exit 1
+
   update-packages:
-    needs: prepare-matrix
+    needs: [prepare-matrix, sync-fork]
+    if: always() && needs.prepare-matrix.result == 'success' && needs.sync-fork.result != 'failure'
     runs-on: windows-latest
     strategy:
       matrix: ${{ fromJson(needs.prepare-matrix.outputs.matrix) }}
@@ -32,11 +53,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-      
+
       - name: Create results dir
         shell: pwsh
         run: New-Item -ItemType Directory -Force -Path results
-        
+
       - name: Process ${{ matrix.id }}
         shell: pwsh
         env:
@@ -51,7 +72,7 @@ jobs:
             -ReleaseNotesUrl "${{ matrix.releaseNotesUrl }}" `
             -VersionRegex "${{ matrix.versionRegex }}" `
             -InheritDependencies "${{ matrix.inheritDependencies || 'false' }}"
-            
+
       - name: Upload result
         uses: actions/upload-artifact@v7
         with:
@@ -74,13 +95,13 @@ jobs:
         run: |
           git fetch origin main
           git reset --hard origin/main
-      
+
       - name: Download all results
         uses: actions/download-artifact@v8
         with:
           path: results_tmp
           merge-multiple: true
-          
+
       - name: Flatten results directory
         shell: bash
         run: |
@@ -90,19 +111,19 @@ jobs:
           echo "================ 准备提交的 JSON 文件 ================"
           ls -la results/
           echo "======================================================"
-          
+
       - name: Update Bilingual READMEs
         shell: pwsh
         run: |
           $results = Get-ChildItem -Path "results/*.json" | ForEach-Object { Get-Content $_.FullName -Raw | ConvertFrom-Json }
-          
+
           $tableEn = "| Package | Version | Status | PR Link |`n| --- | --- | --- | --- |`n"
           $tableZh = "| 软件包 | 版本 | 状态 | PR 链接 |`n| --- | --- | --- | --- |`n"
-          
+
           foreach ($r in $results) {
               $linkEn = if ($r.PRLink) { "[View PR]($($r.PRLink))" } else { "-" }
               $linkZh = if ($r.PRLink) { "[查看 PR]($($r.PRLink))" } else { "-" }
-              
+
               $statusEn = switch ($r.Status) {
                   "✅ 已是最新" { "✅ Up to date" }
                   "⏳ PR 等待审核" { "⏳ PR Pending" }
@@ -110,20 +131,20 @@ jobs:
                   "⚠️ PR 提交可能失败" { "⚠️ Submission Failed" }
                   default { $r.Status }
               }
-              
+
               $tableEn += "| $($r.PackageId) | $($r.Version) | $statusEn | $linkEn |`n"
               $tableZh += "| $($r.PackageId) | $($r.Version) | $($r.Status) | $linkZh |`n"
           }
-          
+
           $time = Get-Date -Format "yyyy-MM-dd HH:mm:ss (UTC)"
-          
+
           if (Test-Path "README.md") {
               $readmeEn = Get-Content README.md -Raw
               $readmeEn = $readmeEn -replace '(?<=<!-- TIMESTAMP_START -->).*(?=<!-- TIMESTAMP_END -->)', $time
               $readmeEn = $readmeEn -replace '(?s)(?<=<!-- TABLE_START -->).*(?=<!-- TABLE_END -->)', "`n$tableEn`n"
               Set-Content README.md -Value $readmeEn -Encoding utf8
           }
-          
+
           if (Test-Path "README_ZH.md") {
               $readmeZh = Get-Content README_ZH.md -Raw
               $readmeZh = $readmeZh -replace '(?<=<!-- TIMESTAMP_START -->).*(?=<!-- TIMESTAMP_END -->)', $time
@@ -136,14 +157,10 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add README.md README_ZH.md results/
-          
+
           if ! git diff --cached --quiet; then
             git commit -m "chore: auto-update status [skip ci]"
-            
-            # 若极短时间内又有人推了 main，自动以本次生成结果为准解决冲突
             git pull --rebase -X theirs origin main
-            
-            # 明确推送到 main，避免 detached HEAD 报错
             git push origin HEAD:main
           else
             echo "No changes to commit"
