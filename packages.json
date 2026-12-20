@@ -24,7 +24,7 @@
     "repo": "localsend/localsend",
     "assetRegex": "^LocalSend-[\\d\\.]+-windows-x86-64\\.exe$"
   },
-  {
+    {
     "id": "LocalSend.LocalSend.CLI",
     "type": "github",
     "repo": "localsend/localsend",
@@ -43,11 +43,17 @@
     "repo": "rainmeter/rainmeter",
     "assetRegex": "^Rainmeter-.*\\.exe$"
   },
-  {
+    {
     "id": "AnywhereLabs.DSHDesktop",
     "type": "github",
     "repo": "anywhere-labs/dsh-desktop",
     "assetRegex": "DSH-NEXT-.*-(x64|arm64)-Setup\\.exe$"
+  },
+    {
+    "id": "AhmedNefzaoui.MisterDownloadManager",
+    "type": "github",
+    "repo": "anefzaoui/misterdownloadmanager",
+    "assetRegex": "^MisterDownloadManager-[\\d\\.]+-setup(-arm64|-x86)?\\.exe$"
   },
     {
     "id": "ScottSloan.Bili23Downloader",
