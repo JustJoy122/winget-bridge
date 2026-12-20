@@ -6,11 +6,12 @@ param (
     [string]$Urls,
     [string]$ReleaseNotesUrl,
     [string]$VersionRegex,
-    [string]$InheritDependencies = "false"
+    [string]$InheritDependencies = "false",
+    [int]$DisplayVersionSegments = 0          # 新增：DisplayVersion 取版本号的前 N 段；0 表示不修正
 )
 
 $ErrorActionPreference = "Stop"
-Write-Host "Checking updates for: $PackageId (Type: $Type, InheritDependencies: $InheritDependencies)"
+Write-Host "Checking updates for: $PackageId (Type: $Type, InheritDependencies: $InheritDependencies, DisplayVersionSegments: $DisplayVersionSegments)"
 
 $headers = @{
     "Authorization" = "Bearer $env:WINGET_TOKEN"
@@ -136,12 +137,36 @@ if ($isUpToDate) {
         $komacAsset = $komacRelease.assets | Where-Object { $_.name -match "x86_64-pc-windows-msvc\.exe$" } | Select-Object -First 1
         curl.exe -L -s -f --connect-timeout 15 --max-time 120 -o komac.exe $komacAsset.browser_download_url
 
-        # Komac 直接提交
-        $komacArgs = @("update", $PackageId, "--version", $latestVersion, "--token", $env:WINGET_TOKEN, "--submit")
+        # ===== 改动①：只生成 manifest 到本地 out/，不提交（--exit） =====
+        if (Test-Path "out") { Remove-Item "out" -Recurse -Force }
+        New-Item -ItemType Directory -Force -Path "out" | Out-Null
+
+        $komacArgs = @("update", $PackageId, "--version", $latestVersion, "--token", $env:WINGET_TOKEN, "--output", "out", "--exit")
         if ($ReleaseNotesUrl) { $komacArgs += "--release-notes-url"; $komacArgs += $ReleaseNotesUrl }
         foreach ($urlInfo in $downloadUrls) { $komacArgs += "--urls"; $komacArgs += $urlInfo }
 
-        $komacOutput = & ./komac.exe $komacArgs 2>&1 | Out-String
+        $genOutput = & ./komac.exe $komacArgs 2>&1 | Out-String
+        Write-Host $genOutput
+
+        # ===== 改动②：提交前修正 ARP 字段（komac 会继承旧 DisplayVersion，不会自己更新） =====
+        if ($DisplayVersionSegments -gt 0) {
+            $vp = $latestVersion.Split('.')
+            $n = [Math]::Min($DisplayVersionSegments, $vp.Count)
+            $displayVer = ($vp[0..($n - 1)] -join '.')
+            $installerFile = "out/$manifestPath/$latestVersion/$PackageId.installer.yaml"
+            if (Test-Path $installerFile) {
+                $content = Get-Content $installerFile -Raw
+                # 用捕获组保留行首缩进，只替换值；'${1}' 在单引号里是字面量，替换引擎解析为捕获组1
+                $content = $content -replace '(?m)^(\s*DisplayVersion:\s*).*$', ('${1}' + $displayVer)
+                Set-Content -Path $installerFile -Value $content -NoNewline -Encoding utf8
+                Write-Host "Patched DisplayVersion -> $displayVer in $installerFile"
+            } else {
+                Write-Host "WARNING: $installerFile not found; DisplayVersion NOT patched"
+            }
+        }
+
+        # ===== 改动③：从本地目录提交 PR =====
+        $komacOutput = & ./komac.exe submit "out" -y --token $env:WINGET_TOKEN 2>&1 | Out-String
         Write-Host $komacOutput
 
         if ($komacOutput -match 'https://github\.com/microsoft/winget-pkgs/pull/(\d+)') {
