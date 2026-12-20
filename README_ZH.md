@@ -8,19 +8,19 @@
 
 ## 📊 自动化状态面板
 
-**最后检查时间：** <!-- TIMESTAMP_START -->2026-12-20 04:40:54 (UTC)<!-- TIMESTAMP_END -->
+**最后检查时间：** <!-- TIMESTAMP_START -->2026-12-20 09:39:26 (UTC)<!-- TIMESTAMP_END -->
 
 <!-- TABLE_START -->
 | 软件包 | 版本 | 状态 | PR 链接 |
 | --- | --- | --- | --- |
-| AhmedNefzaoui.MisterDownloadManager | 0.6.1 | 🚀 已自动提交 PR | [查看 PR](https://github.com/microsoft/winget-pkgs/pull/512003) |
-| AnywhereLabs.AgentsAnywhere | 3.0.0-beta.9 | ⏳ PR 等待审核 | [查看 PR](https://github.com/microsoft/winget-pkgs/pull/504628) |
+| AhmedNefzaoui.MisterDownloadManager | 0.6.1 | ✅ 已是最新 | - |
+| AnywhereLabs.AgentsAnywhere | 3.0.0 | ⏳ PR 等待审核 | [查看 PR](https://github.com/microsoft/winget-pkgs/pull/504628) |
 | AnywhereLabs.DSHDesktop | 2.0.29-next | ✅ 已是最新 | - |
 | LocalSend.LocalSend.CLI | 1.19.1 | ✅ 已是最新 | - |
 | LocalSend.LocalSend | 1.19.1 | ✅ 已是最新 | - |
 | luolangaga.tubatools | 2.0.0 | ✅ 已是最新 | - |
 | Nlitesoft.NTLite | 2026.11.13137 | ✅ 已是最新 | - |
-| Rainmeter.Rainmeter | 5.0.1.5402 | ⏳ PR 等待审核 | [查看 PR](https://github.com/microsoft/winget-pkgs/pull/511966) |
+| Rainmeter.Rainmeter | 5.0.1.5402 | ✅ 已是最新 | - |
 | ScottSloan.Bili23Downloader | 2.22.1 | ✅ 已是最新 | - |
 | valinet.ExplorerPatcher | 26100.9711.71.3 | ✅ 已是最新 | - |
 
@@ -56,6 +56,7 @@
 
 ## 📄 开源协议
 本仓库基于 [MIT License](https://github.com/JustJoy122/winget-bridge/blob/main/LICENSE) 开源。
+
 
 
 
