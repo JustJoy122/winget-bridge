@@ -37,11 +37,12 @@
     "repo": "valinet/ExplorerPatcher",
     "assetRegex": "^ep_setup.*\\.exe$"
   },
-    {
+     {
     "id": "Rainmeter.Rainmeter",
     "type": "github",
     "repo": "rainmeter/rainmeter",
-    "assetRegex": "^Rainmeter-.*\\.exe$"
+    "assetRegex": "^Rainmeter-.*\\.exe$",
+    "displayVersionSegments": 3
   },
     {
     "id": "AnywhereLabs.DSHDesktop",
