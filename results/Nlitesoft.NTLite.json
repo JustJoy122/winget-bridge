@@ -1,7 +1,7 @@
 {
-  "PRLink": "https://github.com/microsoft/winget-pkgs/pull/514715",
-  "Version": "2026.12.13757",
   "PackageId": "Nlitesoft.NTLite",
-  "Status": "⏳ PR 等待审核",
-  "Timestamp": "2026-12-23 01:56:12"
+  "Status": "✅ 已是最新",
+  "Timestamp": "2026-12-23 08:17:52",
+  "Version": "2026.12.13757",
+  "PRLink": ""
 }
