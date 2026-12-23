@@ -63,6 +63,12 @@
   "assetRegex": "^DeskBox_Setup_.*_(x64|arm64)\\.exe$"
   },
     {
+  "id": "Ray-lea.Argus",
+  "type": "github",
+  "repo": "Ray-lea/Argus",
+  "assetRegex": "^Argus_.*_(x64|arm64)-setup\\.exe$"
+  },
+    {
     "id": "ScottSloan.Bili23Downloader",
     "type": "github",
     "repo": "ScottSloan/Bili23-Downloader",
