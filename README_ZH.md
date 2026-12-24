@@ -1,4 +1,5 @@
-# Winget Bridge (中继站)
+# Winget Bridge
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
 **简体中文** | [English](README.md)
 
@@ -57,7 +58,7 @@
 2. 在仓库 **Settings -> Secrets and variables -> Actions** 中新建名为 `WINGET_TOKEN` 的 Secret。
 
 ## 📄 开源协议
-本仓库基于 [MIT License](https://github.com/JustJoy122/winget-bridge/blob/main/LICENSE) 开源。
+本仓库基于 [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/JustJoy122/winget-bridge/blob/main/LICENSE) 开源。
 
 
 
