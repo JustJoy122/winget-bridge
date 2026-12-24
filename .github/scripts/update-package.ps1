@@ -10,6 +10,57 @@ param (
     [int]$DisplayVersionSegments = 0          # 新增：DisplayVersion 取版本号的前 N 段；0 表示不修正
 )
 
+# ===== 提交前净化 komac 直拷 release body 带来的 editorial 问题 =====
+function Sanitize-ReleaseNotes {
+    param([string]$VersionDir, [string]$PackageId)
+
+    $localeFiles = Get-ChildItem -Path $VersionDir -Filter "$PackageId.locale.*.yaml" -ErrorAction SilentlyContinue
+    foreach ($f in $localeFiles) {
+        $isZh = $f.Name -match '\.locale\.zh-CN\.yaml$'
+        $isEn = $f.Name -match '\.locale\.en-US\.yaml$'
+        if (-not ($isZh -or $isEn)) { continue }
+
+        $raw = Get-Content $f.FullName -Raw
+        $nl = if ($raw -match "`r`n") { "`r`n" } else { "`n" }
+        $lines = Get-Content $f.FullName
+
+        $start = -1
+        for ($i = 0; $i -lt $lines.Count; $i++) {
+            if ($lines[$i] -match '^ReleaseNotes:\s*\|-?\s*$') { $start = $i; break }
+        }
+        if ($start -lt 0) { continue }
+
+        $end = $lines.Count
+        for ($i = $start + 1; $i -lt $lines.Count; $i++) {
+            if ($lines[$i] -match '^[A-Za-z][A-Za-z0-9_-]*\s*:') { $end = $i; break }
+        }
+        $block = if ($end -gt $start + 1) { @($lines[($start + 1)..($end - 1)]) } else { @() }
+
+        # 截断孤立语言标记及其后的另一种语言整段（#504693 / #515013 的根因）
+        $marker = if ($isZh) { '^\s*(English|English\s*:)\s*$' } else { '^\s*(中文|简体中文|中文\s*:)\s*$' }
+        for ($i = 0; $i -lt $block.Count; $i++) {
+            if ($block[$i] -match $marker) {
+                $block = if ($i -eq 0) { @() } else { @($block[0..($i - 1)]) }
+                break
+            }
+        }
+        # 去掉下载表格、分隔线与 changelog 纯链接行
+        $block = @($block | Where-Object {
+            $_ -notmatch '^\s*[-─═┬┼┴│]+\s*$' -and
+            $_ -notmatch '^\s*(Full changelog|完整变更日志|Downloads|下载)\s*[·:：]?\s*$'
+        })
+        while ($block.Count -gt 0 -and $block[-1].Trim() -eq '') {
+            $block = @($block[0..($block.Count - 2)])
+        }
+        if ($block.Count -eq 0) { continue }
+
+        $head = @($lines[0..$start])
+        $tail = if ($end -lt $lines.Count) { @($lines[$end..($lines.Count - 1)]) } else { @() }
+        Set-Content -Path $f.FullName -Value (($head + $block + $tail) -join $nl) -NoNewline -Encoding utf8
+        Write-Host "Sanitized ReleaseNotes -> $($f.Name)"
+    }
+}
+
 $ErrorActionPreference = "Stop"
 Write-Host "Checking updates for: $PackageId (Type: $Type, InheritDependencies: $InheritDependencies, DisplayVersionSegments: $DisplayVersionSegments)"
 
@@ -165,7 +216,10 @@ if ($isUpToDate) {
             }
         }
 
-        # ===== 改动③：从本地目录提交 PR =====
+        # ===== 改动③：净化 ReleaseNotes（双语重复 / 下载表格 / 孤立语言标记） =====
+        Sanitize-ReleaseNotes -VersionDir "out/$manifestPath/$latestVersion" -PackageId $PackageId
+
+        # ===== 改动④：从本地目录提交 PR =====
         $komacOutput = & ./komac.exe submit "out" -y --token $env:WINGET_TOKEN 2>&1 | Out-String
         Write-Host $komacOutput
 
