@@ -1,7 +1,7 @@
 {
+  "PackageId": "AnywhereLabs.AgentsAnywhere",
   "Version": "3.0.1",
   "PRLink": "https://github.com/microsoft/winget-pkgs/pull/504628",
-  "PackageId": "AnywhereLabs.AgentsAnywhere",
-  "Timestamp": "2026-12-24 15:49:01",
+  "Timestamp": "2026-12-24 20:59:01",
   "Status": "⏳ PR 等待审核"
 }
