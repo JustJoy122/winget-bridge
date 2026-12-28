@@ -9,7 +9,7 @@ This repository acts as a centralized maintenance hub for multiple open-source W
 
 ## 📊 Automation Status Dashboard
 
-**Last Checked:** <!-- TIMESTAMP_START -->2026-12-28 00:31:32 (UTC)<!-- TIMESTAMP_END -->
+**Last Checked:** <!-- TIMESTAMP_START -->2026-12-28 07:40:08 (UTC)<!-- TIMESTAMP_END -->
 
 <!-- TABLE_START -->
 | Package | Version | Status | PR Link |
@@ -22,7 +22,7 @@ This repository acts as a centralized maintenance hub for multiple open-source W
 | luolangaga.tubatools | 2.0.1 | ✅ Up to date | - |
 | Nlitesoft.NTLite | 2026.12.13757 | ✅ Up to date | - |
 | Rainmeter.Rainmeter | 5.0.2.5423 | ✅ Up to date | - |
-| Ray-lea.Argus | 0.9.2 | ✅ Up to date | - |
+| Ray-lea.Argus | 0.10.0 | ⏳ PR Pending | [View PR](https://github.com/microsoft/winget-pkgs/pull/519424) |
 | ScottSloan.Bili23Downloader | 2.22.1 | ✅ Up to date | - |
 | Tianyu199509.DeskBox | 1.6.5 | ⏳ PR Pending | [View PR](https://github.com/microsoft/winget-pkgs/pull/515013) |
 | valinet.ExplorerPatcher | 26100.9711.71.3 | ✅ Up to date | - |
@@ -59,6 +59,7 @@ To start tracking new software, edit the `packages.json` file in the root direct
 
 ## 📄 License
 This repository is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/JustJoy122/winget-bridge/blob/main/LICENSE).
+
 
 
 
