@@ -1,7 +1,7 @@
 {
-  "Timestamp": "2026-12-27 20:52:25",
   "PackageId": "Tianyu199509.DeskBox",
   "Status": "⏳ PR 等待审核",
+  "PRLink": "https://github.com/microsoft/winget-pkgs/pull/515013",
   "Version": "1.6.5",
-  "PRLink": "https://github.com/microsoft/winget-pkgs/pull/515013"
+  "Timestamp": "2026-12-28 00:30:51"
 }
