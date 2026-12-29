@@ -1,5 +1,5 @@
 # Winget Bridge
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
 
 [简体中文](README_ZH.md) | **English**
 
@@ -58,7 +58,7 @@ To start tracking new software, edit the `packages.json` file in the root direct
 2. Go to **Settings -> Secrets and variables -> Actions** and create a secret named `WINGET_TOKEN`.
 
 ## 📄 License
-This repository is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/JustJoy122/winget-bridge/blob/main/LICENSE).
+This repository is licensed under the [MIT + No Capture License (MITNC-1.1)](https://github.com/JustJoy122/winget-bridge/blob/main/LICENSE).
 
 
 
