@@ -54,7 +54,7 @@ To start tracking new software, edit the `packages.json` file in the root direct
 *Note: The package must already exist in the `winget-pkgs` repository (initial submission must be done manually).*
 
 ## ⚙️ Setup Requirements
-1. Create a Classic Personal Access Token (PAT) with `public_repo` scope.
+1. Create a Classic Personal Access Token (PAT) with `workflow` scope.
 2. Go to **Settings -> Secrets and variables -> Actions** and create a secret named `WINGET_TOKEN`.
 
 ## 📄 License
