@@ -54,7 +54,7 @@
 *注意：该包必须已经存在于 `winget-pkgs` 主仓库中（首次提交需手动完成）。*
 
 ## ⚙️ 配置要求
-1. 创建一个带有 `public_repo` 权限的 Classic PAT。
+1. 创建一个带有 `workflow` 权限的 Classic PAT。
 2. 在仓库 **Settings -> Secrets and variables -> Actions** 中新建名为 `WINGET_TOKEN` 的 Secret。
 
 ## 📄 开源协议
