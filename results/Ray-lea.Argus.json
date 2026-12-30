@@ -1,7 +1,7 @@
 {
-  "Timestamp": "2026-12-30 03:22:50",
+  "Timestamp": "2026-12-30 11:03:27",
   "Version": "0.10.1",
-  "Status": "⏳ PR 等待审核",
   "PackageId": "Ray-lea.Argus",
-  "PRLink": "https://github.com/microsoft/winget-pkgs/pull/521132"
+  "PRLink": "https://github.com/microsoft/winget-pkgs/pull/521132",
+  "Status": "⏳ PR 等待审核"
 }

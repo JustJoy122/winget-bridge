@@ -9,7 +9,7 @@ This repository acts as a centralized maintenance hub for multiple open-source W
 
 ## 📊 Automation Status Dashboard
 
-**Last Checked:** <!-- TIMESTAMP_START -->2026-12-30 03:23:20 (UTC)<!-- TIMESTAMP_END -->
+**Last Checked:** <!-- TIMESTAMP_START -->2026-12-30 11:06:47 (UTC)<!-- TIMESTAMP_END -->
 
 <!-- TABLE_START -->
 | Package | Version | Status | PR Link |
@@ -20,7 +20,7 @@ This repository acts as a centralized maintenance hub for multiple open-source W
 | LocalSend.LocalSend.CLI | 1.19.1 | ✅ Up to date | - |
 | LocalSend.LocalSend | 1.19.1 | ✅ Up to date | - |
 | luolangaga.tubatools | 2.0.1 | ✅ Up to date | - |
-| Nlitesoft.NTLite | 2026.12.13757 | ✅ Up to date | - |
+| Nlitesoft.NTLite |  | ⚠️ Submission Failed | - |
 | Rainmeter.Rainmeter | 5.0.3.5430 | ✅ Up to date | - |
 | Ray-lea.Argus | 0.10.1 | ⏳ PR Pending | [View PR](https://github.com/microsoft/winget-pkgs/pull/521132) |
 | ScottSloan.Bili23Downloader | 2.22.1 | ✅ Up to date | - |
@@ -59,6 +59,7 @@ To start tracking new software, edit the `packages.json` file in the root direct
 
 ## 📄 License
 This repository is licensed under the [MIT + No Capture License (MITNC-1.1)](https://github.com/JustJoy122/winget-bridge/blob/main/LICENSE).
+
 
 
 
