@@ -1,7 +1,7 @@
 {
-  "Version": "2.0.31-next",
-  "Status": "✅ 已是最新",
-  "PRLink": "",
+  "Timestamp": "2026-12-31 08:44:40",
+  "PRLink": "https://github.com/microsoft/winget-pkgs/pull/506776",
+  "Status": "⏳ PR 等待审核",
   "PackageId": "AnywhereLabs.DSHDesktop",
-  "Timestamp": "2026-12-31 07:00:08"
+  "Version": "2.0.32-next"
 }
