@@ -200,7 +200,6 @@ if ($isUpToDate) {
         Write-Host $genOutput
 
         # ===== 改动②：提交前修正 ARP 字段（komac 会继承旧 DisplayVersion，不会自己更新） =====
-               # ===== 改动②：提交前修正 ARP 字段（komac 会继承旧 DisplayVersion，不会自己更新） =====
         if ($DisplayVersionSegments -gt 0) {
             $vp = $latestVersion.Split('.')
             $n = [Math]::Min($DisplayVersionSegments, $vp.Count)
