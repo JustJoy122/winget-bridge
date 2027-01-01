@@ -1,7 +1,7 @@
 {
-  "PRLink": "https://github.com/microsoft/winget-pkgs/pull/523922",
-  "Version": "5.0.4.5450",
+  "Status": "⏳ PR 等待审核",
+  "Timestamp": "2027-01-01 09:37:13",
   "PackageId": "Rainmeter.Rainmeter",
-  "Timestamp": "2027-01-01 02:00:34",
-  "Status": "⏳ PR 等待审核"
+  "PRLink": "https://github.com/microsoft/winget-pkgs/pull/523922",
+  "Version": "5.0.4.5450"
 }
