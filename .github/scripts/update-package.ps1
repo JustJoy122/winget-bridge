@@ -200,6 +200,7 @@ if ($isUpToDate) {
         Write-Host $genOutput
 
         # ===== 改动②：提交前修正 ARP 字段（komac 会继承旧 DisplayVersion，不会自己更新） =====
+               # ===== 改动②：提交前修正 ARP 字段（komac 会继承旧 DisplayVersion，不会自己更新） =====
         if ($DisplayVersionSegments -gt 0) {
             $vp = $latestVersion.Split('.')
             $n = [Math]::Min($DisplayVersionSegments, $vp.Count)
@@ -207,12 +208,16 @@ if ($isUpToDate) {
             $installerFile = "out/$manifestPath/$latestVersion/$PackageId.installer.yaml"
             if (Test-Path $installerFile) {
                 $content = Get-Content $installerFile -Raw
-                # 用捕获组保留行首缩进，只替换值；'${1}' 在单引号里是字面量，替换引擎解析为捕获组1
-                $content = $content -replace '(?m)^(\s*DisplayVersion:\s*).*$', ('${1}' + $displayVer)
-                Set-Content -Path $installerFile -Value $content -NoNewline -Encoding utf8
+                $patched = $content -replace '(?m)^([ \t]*(?:-[ \t]+)?DisplayVersion:[ \t]*)[^\r\n]*', ('${1}' + $displayVer)
+                if ($patched -eq $content) {
+                    Write-Error "DisplayVersion patch matched nothing in $installerFile; aborting to avoid a wrong PR"
+                    exit 1
+                }
+                Set-Content -Path $installerFile -Value $patched -NoNewline -Encoding utf8
                 Write-Host "Patched DisplayVersion -> $displayVer in $installerFile"
             } else {
-                Write-Host "WARNING: $installerFile not found; DisplayVersion NOT patched"
+                Write-Error "$installerFile not found; aborting DisplayVersion patch"
+                exit 1
             }
         }
 
